@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glasshands — hand</title>
+<style>
+  html,body { margin:0; height:100%; overflow:hidden; background:#d6d6d6; }
+  canvas { display:block; width:100vw; height:100vh; touch-action:none; }
+  /* test button for the hover behaviours; page design comes later */
+  .glass-btn { position:fixed; z-index:2; background:none; border:1px solid #2a2a2a; padding:16px 36px; font:500 12px/1 system-ui,sans-serif; letter-spacing:.24em; color:#2a2a2a; cursor:pointer; }
+  .glass-btn { transition: color .2s, border-color .2s; }
+  .glass-btn.danger.hot { color:#13c8dc; border-color:#13c8dc; }
+  #credit { position:fixed; left:14px; bottom:10px; font:11px system-ui,sans-serif; color:#8a8478; pointer-events:none; }
+</style>
+</head>
+<body>
+<button class="glass-btn" style="left:16%;top:18%">SUBSCRIBE</button>
+<button class="glass-btn danger" style="left:26%;top:62%">DO NOT PRESS</button>
+<div id="credit">Hand mechanic after Glass Hand by Simone's Lab · hand model: WebXR Input Profiles (MIT)</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

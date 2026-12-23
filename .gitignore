@@ -1,0 +1,9 @@
+node_modules/
+dist-401/
+
+# working notes and earlier studies, kept local
+HANDOFF.md
+404.html
+before.html
+before/
+compare.html

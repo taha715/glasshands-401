@@ -1,0 +1,8 @@
+{
+  "name": "glasshands",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": { "three": "^0.187.0", "lil-gui": "^0.21.0" },
+  "devDependencies": { "vite": "^8.4.2" }
+}

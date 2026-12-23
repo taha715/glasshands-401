@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glasshands</title>
+<meta name="claude:search" content="An interactive page where a blurred hand presses against frosted glass from behind, following the cursor. Etched text reads HTTP 401, Explore to Authorize. Four corner buttons make the hand pound the glass, grow distraught, leave a handprint, or fill the glass with a colourful mural of slapped handprints.">
+<style>
+  html,body { margin:0; height:100%; overflow:hidden; background:#d6d6d6; }
+  body { -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; overscroll-behavior:none; } /* phones: no grey tap flash, long-press menu or pull-to-refresh */
+  .glass-btn { touch-action:manipulation; } /* no double-tap zoom */
+  @media (max-width:600px) { .glass-btn { padding:14px 18px !important; letter-spacing:.16em !important; } } /* the bottom pair fits a 360px phone */
+  canvas { display:block; width:100vw; height:100vh; touch-action:none; }
+  .lil-gui.autoPlace { top: 110px; max-height: calc(85% - 130px); } /* tuning panel sits between the corner buttons */
+  :root { --size: 4.8vw; --y: 47%; --light: .03; --edge: 2.2px; --track: .19em; }
+  /* 404 etched into the glass: lighter than the glass, a bright lower edge and a dark upper edge, like a shallow cut catching light */
+  #etch { position:fixed; z-index:2; left:50%; top:var(--y); transform:translate(-50%,-50%); margin:0; pointer-events:none;
+    font:200 var(--size)/1 system-ui,sans-serif; letter-spacing:var(--track); color:rgba(255,255,255,var(--light));
+    text-shadow: var(--edge) var(--edge) 0 rgba(255,255,255,.45), calc(-1 * var(--edge)) calc(-1 * var(--edge)) 0 rgba(0,0,0,.1); user-select:none; white-space:pre; text-align:center; line-height:1.15; } /* pre: only the | breaks start a new line */
+  .glass-btn { background:none; border:1px solid #2a2a2a; padding:16px 36px; font:500 12px/1 system-ui,sans-serif; letter-spacing:.24em; color:#2a2a2a; cursor:pointer; white-space:nowrap; transition: color .2s, border-color .2s; }
+  .glass-btn.danger.hot { color:#13c8dc; border-color:#13c8dc; }
+</style>
+</head>
+<body>
+<h1 id="etch"></h1>
+<button class="glass-btn" data-act="worry" style="position:fixed; z-index:3; top:7%; right:6%">Contact</button>
+<button class="glass-btn" data-act="knock" style="position:fixed; z-index:3; top:7%; left:6%">Taha Who?</button>
+<button class="glass-btn" data-act="print" style="position:fixed; z-index:3; bottom:10%; left:6%">Cows</button>
+<button class="glass-btn danger" data-href="https://www.linkedin.com/in/taha-zubair-lums/" style="position:fixed; z-index:3; bottom:10%; right:6%">DO NOT PRESS</button>
+<!-- Hand mechanic after Glass Hand by Simone's Lab · hand model: WebXR Input Profiles (MIT, licence in hand-left.LICENSE.md) -->
+<script>
+  // sliders for the etching, added to the hand panel once it exists
+  const E = { text: 'HTTP 401 | Explore to Authorize', size: 4.8, y: 47, light: .03, edge: 2.2, track: .19 }; // Taha's tuned values, 2026-12-21
+  const css = () => { const s = document.documentElement.style;
+    s.setProperty('--size', E.size + 'vw'); s.setProperty('--y', E.y + '%'); s.setProperty('--light', E.light);
+    s.setProperty('--edge', E.edge + 'px'); s.setProperty('--track', E.track + 'em'); };
+  const write = () => document.getElementById('etch').textContent = E.text.replace(/\s*\|\s*/g, '\n'); // | starts a new line
+  write();
+  window.E = E;
+  window.onGui = gui => {
+    // this page's ending: the wall fills to 90%, then 3 s later the page becomes Taha's LinkedIn (the main page keeps 80% and the fade)
+    Object.assign(window.P, { fullAt: .9, dryTime: 3 });
+    gui.controllersRecursive().forEach(c => c.updateDisplay());
+    const f = gui.addFolder('404 etching');
+    f.add(E, 'text').name('Text on the glass ( | = new line)').onChange(write);
+    f.add(E, 'size', 2, 50, .1).name('Size (% of width)').onChange(css);
+    f.add(E, 'y', 10, 90, .5).name('Height on page (%)').onChange(css);
+    f.add(E, 'light', 0, 1, .01).name('Etch brightness').onChange(css);
+    f.add(E, 'edge', 0, 4, .1).name('Cut depth (px)').onChange(css);
+    f.add(E, 'track', -.15, .3, .01).name('Letter spacing').onChange(css);
+    gui.folders.forEach(g => g !== f && g.close()); // the hand folders are tuned; open only the new one
+    if (innerWidth < 600) { // a phone: the panel would cover the hand, so it shows only the phone size slider
+      const keep = gui.controllersRecursive().find(c => c.property === 'phoneSize');
+      gui.controllersRecursive().forEach(c => c !== keep && c.hide());
+      gui.foldersRecursive().forEach(g => g === keep.parent ? g.open() : g.hide());
+      keep.name('Hand size'); gui.domElement.style.setProperty('--width', 'calc(100vw - 40px)'); gui.domElement.style.setProperty('--name-width', '30%');
+    }
+  };
+</script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
